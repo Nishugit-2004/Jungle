@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700&family=Caveat:wght@600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-jungle-900: #061c0d;
+  --color-jungle-800: #0a2e16;
+  --color-jungle-700: #0f401f;
+  --color-jungle-500: #1b6b36;
+  --color-jungle-300: #34a85a;
+  --color-jungle-100: #e5f5e9;
+
+  --color-sunset-500: #ff7b54;
+  --color-sunset-400: #ff9a76;
+  --color-sunset-300: #ffd085;
+
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-cursive: "Caveat", cursive;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+  --animate-float-fast: float 4s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-sparkle: sparkle 1.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); }
+  50% { opacity: 0.7; text-shadow: 0 0 20px rgba(255, 255, 255, 0.4); }
+}
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-jungle-900);
+    color: white;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+  }
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.chat-bubble {
+  position: relative;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.chat-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 20px;
+  border-width: 10px 10px 0;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.3) transparent transparent transparent;
+  display: block;
+  width: 0;
+}
+
+/* Optional custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #061c0d; 
+}
+::-webkit-scrollbar-thumb {
+  background: #1b6b36; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #34a85a; 
+}
+
+/* Firefly animation keyframes */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #d4ff00;
+  border-radius: 50%;
+  box-shadow: 0 0 10px 2px #d4ff00, 0 0 20px 2px #a3ff00;
+  animation: flicker 2s infinite ease-in-out alternate;
+}
